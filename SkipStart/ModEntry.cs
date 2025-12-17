@@ -12,6 +12,15 @@ internal sealed class ModEntry : Mod
 
 	private IReflectedField<NetBool>? _landslide;
 
+	private const string MeetTheWizardQuest = "1";
+	private const string IntroductionsQuest = "9";
+	private const string ToTheBeachQuest = "13";
+	private const string RatProblemQuest = "26";
+
+	private const string WizardEvent = "112";
+	private const string CommunityCenterUnlockEvent = "611439";
+	private const string WillyIntroductionEvent = "739330";
+
 	public override void Entry(IModHelper helper)
 	{
 		_config = helper.ReadConfig<ModConfig>();
@@ -130,12 +139,12 @@ internal sealed class ModEntry : Mod
 
 	private static void SkipIntroductionQuest()
 	{
-		if (!Game1.player.hasQuest("9"))
+		if (!Game1.player.hasQuest(IntroductionsQuest))
 		{
 			return;
 		}
 
-		Game1.player.completeQuest("9");
+		Game1.player.completeQuest(IntroductionsQuest);
 
 		foreach (var character in GetIntroductionQuestCharacters())
 		{
@@ -157,50 +166,50 @@ internal sealed class ModEntry : Mod
 
 	private static void Willy_Skip()
 	{
-		if (Game1.player.eventsSeen.Contains("739330"))
+		if (Game1.player.eventsSeen.Contains(WillyIntroductionEvent))
 		{
 			Game1.player.mailReceived.Add("spring_2_1");
 			return;
 		}
 
-		if (!Game1.player.hasQuest("13"))
+		if (!Game1.player.hasQuest(ToTheBeachQuest))
 		{
 			Game1.player.mailReceived.Add("spring_2_1");
-			Game1.player.addQuest("13");
+			Game1.player.addQuest(ToTheBeachQuest);
 		}
 
-		Game1.player.eventsSeen.Add("739330");
-		Game1.player.completeQuest("13");
+		Game1.player.eventsSeen.Add(WillyIntroductionEvent);
+		Game1.player.completeQuest(ToTheBeachQuest);
 		Game1.player.mailReceived.Add("NOQUEST_13");
 		Game1.player.addItemByMenuIfNecessary(ItemRegistry.Create("(T)BambooPole"));
 	}
 
 	private static void CommunityCenter_Open()
 	{
-		if (!Game1.player.eventsSeen.Add("611439"))
+		if (!Game1.player.eventsSeen.Add(CommunityCenterUnlockEvent))
 		{
 			return;
 		}
 
 		Game1.player.mailReceived.Add("ccDoorUnlock");
-		Game1.player.addQuest("26");
+		Game1.player.addQuest(RatProblemQuest);
 	}
 
 	private static void CommunityCenter_Wizard()
 	{
-		if (!Game1.player.hasQuest("26"))
+		if (!Game1.player.hasQuest(RatProblemQuest))
 		{
 			return;
 		}
 
-		Game1.player.completeQuest("26");
+		Game1.player.completeQuest(RatProblemQuest);
 		Game1.player.mailReceived.Add("seenJunimoNote");
 
 		Game1.player.mailReceived.Add("wizardJunimoNote");
-		Game1.player.addQuest("1");
+		Game1.player.addQuest(MeetTheWizardQuest);
 
-		Game1.player.completeQuest("1");
-		Game1.player.eventsSeen.Add("112");
+		Game1.player.completeQuest(MeetTheWizardQuest);
+		Game1.player.eventsSeen.Add(WizardEvent);
 		Game1.player.activeDialogueEvents.Add("cc_Begin", 4);
 		Game1.player.mailReceived.Add("canReadJunimoText");
 	}
