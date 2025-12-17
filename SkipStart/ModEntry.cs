@@ -8,7 +8,7 @@ namespace SkipStart;
 
 internal sealed class ModEntry : Mod
 {
-	private ModConfig _config;
+	private ModConfig _config = null!;
 
 	private IReflectedField<NetBool>? _landslide;
 
