@@ -71,34 +71,22 @@ internal sealed class ModEntry : Mod
 
 		switch (Game1.dayOfMonth)
 		{
-			case 1:
+			case 1 when _config.Willy == "day1":
 			{
-				if (_config.Willy == "day1")
-				{
-					// SV looks for "spring_2_1" in mailReceived to unlock the Fish Shop.
-					Game1.player.mailbox.Add("spring_2_1");
-				}
-
+				// SV looks for "spring_2_1" in mailReceived to unlock the Fish Shop.
+				Game1.player.mailbox.Add("spring_2_1");
 				break;
 			}
 
-			case 2:
+			case 2 when _config.Willy != "":
 			{
-				if (_config.Willy != "")
-				{
-					Game1.player.mailbox.Remove("spring_2_1");
-				}
-
+				Game1.player.mailbox.Remove("spring_2_1");
 				break;
 			}
 
-			case 5:
+			case 5 when _config.MineOpen:
 			{
-				if (_config.MineOpen)
-				{
-					Game1.player.mailbox.Remove("landslideDone");
-				}
-
+				Game1.player.mailbox.Remove("landslideDone");
 				break;
 			}
 		}
@@ -119,22 +107,6 @@ internal sealed class ModEntry : Mod
 		}
 
 		_landslide.SetValue(new NetBool(false));
-	}
-
-	private static IEnumerable<string> GetIntroductionQuestCharacters()
-	{
-		return Game1.characterData
-			.Where(pair =>
-			{
-				var characterData = pair.Value;
-				if (characterData.IntroductionsQuest == false)
-				{
-					return false;
-				}
-
-				return characterData.HomeRegion == "Town";
-			})
-			.Select(pair => pair.Key);
 	}
 
 	private static void SkipIntroductionQuest()
@@ -162,6 +134,22 @@ internal sealed class ModEntry : Mod
 
 			Game1.player.friendshipData.Add(character, friendship);
 		}
+	}
+
+	private static IEnumerable<string> GetIntroductionQuestCharacters()
+	{
+		return Game1.characterData
+			.Where(pair =>
+			{
+				var characterData = pair.Value;
+				if (characterData.IntroductionsQuest == false)
+				{
+					return false;
+				}
+
+				return characterData.HomeRegion == "Town";
+			})
+			.Select(pair => pair.Key);
 	}
 
 	private static void Willy_Skip()
