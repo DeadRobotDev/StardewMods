@@ -1,7 +1,7 @@
 ﻿{
 	"Name": "Jack Be Thicc",
 	"Author": "DeadRobotDev",
-	"Version": "1.0.1",
+	"Version": "1.0.2",
 	"UniqueID": "DeadRobotDev.JackBeThicc",
 	"EntryDll": "JackBeThicc.dll",
 	"MinimumApiVersion": "4.0.0",
